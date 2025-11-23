@@ -1,63 +1,151 @@
 package fonctions
 
 import (
-    "encoding/json"
-    "fmt"
-    "io"
-    "net/http"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"strings"
 )
 
-type ApiData struct {
-    Results []interface{} `json:"data"`
+var AccesTokenVar AccesToken
+var Data interface{}
+var Type int
+
+
+type TrackMini struct {
+    Name string `json:"name"`
+    Artiste string 
+
+    Album struct {
+        Name        string `json:"name"`
+        ReleaseDate string `json:"release_date"`
+
+        Images []struct {
+            Url string `json:"url"`
+        } `json:"images"`
+    } `json:"album"`
+
+    Artists []struct {
+        Name string `json:"name"` 
+    } `json:"artists"`
 }
 
-func main() {
-    // URL de l'API
-    urlApi := "https://api.pokemontcg.io/v2/cards" // L'API nécessite un endpoint valide
+type Album struct {
+    Items []struct {
+        NomAlb string `json:"name"`
+        Date   string `json:"release_date"`
+        Number int    `json:"total_tracks"`
 
-    // Création de la requête HTTP
-    req, errReq := http.NewRequest(http.MethodGet, urlApi, nil)
-    if errReq != nil {
-        fmt.Println("Oupss, une erreur est survenue :", errReq.Error())
-        return
-    }
+        Image []struct {
+            Url string `json:"url"`
+        } `json:"images"`
+    } `json:"items"`
+}
 
-    // Ajout d’un User-Agent
-    req.Header.Add("X-Api-Key", "d2804cc0-062f-47ad-9b3d-41780ba2b8f6")
+type AccesToken struct {
+	KeyAcces  string `json:"access_token"`
+	TypeToken string `json:"token_type"`
+}
 
-    // Exécution de la requête HTTP
-    client := &http.Client{} // <-- correction ici
-    res, errResp := client.Do(req)
-    if errResp != nil {
-        fmt.Println("Oupss, une erreur est survenue :", errResp.Error())
-        return
-    }
-    defer res.Body.Close()
+func RecupsInfos(Url string, TypeKey string, Key string) {
+	urlApi := Url
 
-    // Lecture du corps de la réponse
-    body, errBody := io.ReadAll(res.Body)
-    if errBody != nil {
-        fmt.Println("Oupss, une erreur est survenue :", errBody.Error())
-        return
-    }
+	req, errReq := http.NewRequest(http.MethodGet, urlApi, nil)
+	if errReq != nil {
+		fmt.Println("Oupss, une erreur est survenue :", errReq.Error())
+		return
+	}
 
-    // Variable qui va contenir les données
-    var decodeData ApiData
+	req.Header.Add("Authorization", TypeKey+" "+Key)
 
-	fmt.Println("Réponse brute :")
-	fmt.Println(string(body))
+	client := &http.Client{}
+	res, errResp := client.Do(req)
+	if errResp != nil {
+		fmt.Println("Oupss, une erreur est survenue :", errResp.Error())
+		return
+	}
+	defer res.Body.Close()
 
-    // Décodage du JSON
-    errJson := json.Unmarshal(body, &decodeData)
-    if errJson != nil {
-        fmt.Println("Erreur lors du décodage JSON :", errJson.Error())
-        return
-    }
+	body, errBody := io.ReadAll(res.Body)
+	if errBody != nil {
+		fmt.Println("Oupss, une erreur est survenue :", errBody.Error())
+		return
+	}
 
-    // Affichage des données
-    if len(decodeData.Results) > 0 {
-        fmt.Println(decodeData.Results[0])
+
+        var DecodeTrack TrackMini
+        var DecodeAlbum Album
+
+
+    if Type == 0 {
+        errJson := json.Unmarshal(body, &DecodeTrack)
+        if errJson != nil {
+            fmt.Println("Erreur lors du décodage JSON :", errJson.Error())
+            fmt.Println("Contenu reçu :", string(body))
+            return
+        }
+
+        Data = &DecodeTrack
     } else {
-        fmt.Println("Aucun résultat trouvé")
+        errJson := json.Unmarshal(body, &DecodeAlbum)
+        if errJson != nil {
+            fmt.Println("Erreur lors du décodage JSON :", errJson.Error())
+            fmt.Println("Contenu reçu :", string(body))
+            return
+        }
+
+        Data = &DecodeAlbum        
     }
+	
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+
+func GetKey() {
+	// J'ai mis la vraie URL Spotify sinon ça ne marchera jamais
+	urlApi := "https://accounts.spotify.com/api/token" 
+
+	Params := url.Values{}
+	Params.Add("grant_type", "client_credentials")
+	Params.Add("client_id", "2b6c42e90c5146fdbbf8b5a5081874c4")
+	Params.Add("client_secret", "f326ce2667114ab684d2e505cc5687b9")
+
+	dataBody := strings.NewReader(Params.Encode())
+
+	req, errReq := http.NewRequest(http.MethodPost, urlApi, dataBody)
+	if errReq != nil {
+		fmt.Println("Oupss, une erreur est survenue :", errReq.Error())
+		return
+	}
+
+	req.Header.Add("Content-Type", "application/x-www-form-urlencoded")
+
+	client := &http.Client{}
+	res, errResp := client.Do(req)
+	if errResp != nil {
+		fmt.Println("Oupss, une erreur est survenue :", errResp.Error())
+		return
+	}
+	defer res.Body.Close()
+
+	body, errBody := io.ReadAll(res.Body)
+	if errBody != nil {
+		fmt.Println("Oupss, une erreur est survenue :", errBody.Error())
+		return
+	}
+
+	var DecodeData AccesToken
+
+	errJson := json.Unmarshal(body, &DecodeData)
+	if errJson != nil {
+		fmt.Println("Erreur lors du décodage JSON :", errJson.Error())
+		return
+	}
+
+	// CORRECTION IMPORTANTE : L'assignation se fait APRÈS le remplissage
+	AccesTokenVar = DecodeData
+	
+	fmt.Println("Token OK :", AccesTokenVar.KeyAcces)
 }
