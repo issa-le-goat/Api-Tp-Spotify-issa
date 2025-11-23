@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Album</title>
+    <style>
+        body {
+            background-color: rgb(0, 0, 22);
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .affiche {
+            background-color: rgb(0, 0, 72);
+            width: 200px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            display: block; 
+        }
+
+        .boutton {
+            background-color: rgb(0, 0, 72);
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 10px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-content: start;
+        }
+        .boutton:hover {
+            background-color: white;
+            color: rgb(0, 0, 22);
+        }
+
+        .display{
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .caca{
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+
+        }
+
+        .affiche img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            transition: color 0.2s ease;
+        }
+        .affiche:hover {
+            background-color: whitesmoke;
+            color: black;
+            align-content: center;
+        }
+
+        h3 {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="display">
+        <div class="header">
+            <a href="/HomePage" style="text-decoration: none; display: block; color:inherit">
+                <p class="boutton">Retour a la page d'Accueil</p>
+            </a>
+        </div>
+
+
+         <div class="caca">
+            {{range .Items}}
+       
+
+        <div class="affiche">
+            {{if .Image}}
+                <img src="{{ (index .Image 0).Url }}" alt="Cover de {{.NomAlb}}">
+            {{end}}
+
+            <h3>{{.NomAlb}}</h3>
+
+            <p>{{.Date}}</p> 
+            
+            <p> - {{.Number}} titres</p>
+            
+        </div>
+
+        {{end}}
+        </div>
+        
+    </div>
+
+</body>
+</html>

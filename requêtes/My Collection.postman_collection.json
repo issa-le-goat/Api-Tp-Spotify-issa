@@ -1,0 +1,384 @@
+{
+	"info": {
+		"_postman_id": "e4413d23-2020-4c15-b30f-3d363b163976",
+		"name": "My Collection",
+		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50122624",
+		"_collection_link": "https://issa-vebobe-8850704.postman.co/workspace/issa-VEBOBE's-Workspace~237b9ca8-b1f4-47c8-8c0c-344b796a5cd6/collection/50122624-e4413d23-2020-4c15-b30f-3d363b163976?action=share&source=collection_link&creator=50122624"
+	},
+	"item": [
+		{
+			"name": "get acces yoken spotify",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "client_credentials",
+							"type": "text"
+						},
+						{
+							"key": "client_id",
+							"value": "2b6c42e90c5146fdbbf8b5a5081874c4",
+							"type": "text"
+						},
+						{
+							"key": "client_secret",
+							"value": "f326ce2667114ab684d2e505cc5687b9",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://accounts.spotify.com/api/token",
+					"protocol": "https",
+					"host": [
+						"accounts",
+						"spotify",
+						"com"
+					],
+					"path": [
+						"api",
+						"token"
+					]
+				},
+				"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+			},
+			"response": []
+		},
+		{
+			"name": "damso info",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer  BQA8KONXJX7PyMtNwKq4yglcrt-Lvx3ugJqyunPPUOq1Vbkz9nQwiIPrVLh4S03d_05RtnGbzSJXj9gzEVVub59Ouyq035mT7OLyC4EG7iNr8p-ZisLtQH_uXQpsFljf1wk-tKLnzBw",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api.spotify.com/v1/artists/2UwqpfQtNuhBwviIC0f2ie?si=53de0f81d37a4f29",
+					"protocol": "https",
+					"host": [
+						"api",
+						"spotify",
+						"com"
+					],
+					"path": [
+						"v1",
+						"artists",
+						"2UwqpfQtNuhBwviIC0f2ie"
+					],
+					"query": [
+						{
+							"key": "si",
+							"value": "53de0f81d37a4f29"
+						}
+					]
+				},
+				"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+			},
+			"response": []
+		},
+		{
+			"name": "damso ablbums",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer  BQA8KONXJX7PyMtNwKq4yglcrt-Lvx3ugJqyunPPUOq1Vbkz9nQwiIPrVLh4S03d_05RtnGbzSJXj9gzEVVub59Ouyq035mT7OLyC4EG7iNr8p-ZisLtQH_uXQpsFljf1wk-tKLnzBw",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api.spotify.com/v1/artists/2UwqpfQtNuhBwviIC0f2ie/albums",
+					"protocol": "https",
+					"host": [
+						"api",
+						"spotify",
+						"com"
+					],
+					"path": [
+						"v1",
+						"artists",
+						"2UwqpfQtNuhBwviIC0f2ie",
+						"albums"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5 first track",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer  BQA8KONXJX7PyMtNwKq4yglcrt-Lvx3ugJqyunPPUOq1Vbkz9nQwiIPrVLh4S03d_05RtnGbzSJXj9gzEVVub59Ouyq035mT7OLyC4EG7iNr8p-ZisLtQH_uXQpsFljf1wk-tKLnzBw",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api.spotify.com/v1/albums/4beTtJKeg3ITJsiVuxkiV0/tracks?offset=0&limit=5",
+					"protocol": "https",
+					"host": [
+						"api",
+						"spotify",
+						"com"
+					],
+					"path": [
+						"v1",
+						"albums",
+						"4beTtJKeg3ITJsiVuxkiV0",
+						"tracks"
+					],
+					"query": [
+						{
+							"key": "offset",
+							"value": "0"
+						},
+						{
+							"key": "limit",
+							"value": "5"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "impardonable",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer  BQA8KONXJX7PyMtNwKq4yglcrt-Lvx3ugJqyunPPUOq1Vbkz9nQwiIPrVLh4S03d_05RtnGbzSJXj9gzEVVub59Ouyq035mT7OLyC4EG7iNr8p-ZisLtQH_uXQpsFljf1wk-tKLnzBw",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api.spotify.com/v1/tracks/6nkFbmDY84a9rejFSbIMdj",
+					"protocol": "https",
+					"host": [
+						"api",
+						"spotify",
+						"com"
+					],
+					"path": [
+						"v1",
+						"tracks",
+						"6nkFbmDY84a9rejFSbIMdj"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "laylow top tracks",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer  BQA8KONXJX7PyMtNwKq4yglcrt-Lvx3ugJqyunPPUOq1Vbkz9nQwiIPrVLh4S03d_05RtnGbzSJXj9gzEVVub59Ouyq035mT7OLyC4EG7iNr8p-ZisLtQH_uXQpsFljf1wk-tKLnzBw",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api.spotify.com/v1/artists/0LnhY2fzptb0QEs5Q5gM7S/top-tracks",
+					"protocol": "https",
+					"host": [
+						"api",
+						"spotify",
+						"com"
+					],
+					"path": [
+						"v1",
+						"artists",
+						"0LnhY2fzptb0QEs5Q5gM7S",
+						"top-tracks"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "maladresse",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer  BQA8KONXJX7PyMtNwKq4yglcrt-Lvx3ugJqyunPPUOq1Vbkz9nQwiIPrVLh4S03d_05RtnGbzSJXj9gzEVVub59Ouyq035mT7OLyC4EG7iNr8p-ZisLtQH_uXQpsFljf1wk-tKLnzBw",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api.spotify.com/v1/tracks/67Pf31pl0PfjBfUmvYNDCL",
+					"protocol": "https",
+					"host": [
+						"api",
+						"spotify",
+						"com"
+					],
+					"path": [
+						"v1",
+						"tracks",
+						"67Pf31pl0PfjBfUmvYNDCL"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Hugo Des Criptes",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer BQDbLLPJEDtoAP4zxhPa3KsN9JYTt0CVa_Vvf9l_T2lEH4u2Bzwq-NW1gt2GfxqkDTTxtxx95qDRqBCPPQAD_3_2SOfFZcqqvXwU2mQyKTu31O-UoL6dx9YZpWSkhc1qaOwir3e4ZcU",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api.spotify.com/v1/shows/6y1PloEyNsCNJH9vHias4T",
+					"protocol": "https",
+					"host": [
+						"api",
+						"spotify",
+						"com"
+					],
+					"path": [
+						"v1",
+						"shows",
+						"6y1PloEyNsCNJH9vHias4T"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3 first",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer BQDbLLPJEDtoAP4zxhPa3KsN9JYTt0CVa_Vvf9l_T2lEH4u2Bzwq-NW1gt2GfxqkDTTxtxx95qDRqBCPPQAD_3_2SOfFZcqqvXwU2mQyKTu31O-UoL6dx9YZpWSkhc1qaOwir3e4ZcU",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api.spotify.com/v1/shows/6y1PloEyNsCNJH9vHias4T/episodes?offset=1&limit=3",
+					"protocol": "https",
+					"host": [
+						"api",
+						"spotify",
+						"com"
+					],
+					"path": [
+						"v1",
+						"shows",
+						"6y1PloEyNsCNJH9vHias4T",
+						"episodes"
+					],
+					"query": [
+						{
+							"key": "offset",
+							"value": "1"
+						},
+						{
+							"key": "limit",
+							"value": "3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "only the 2nd",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer BQDbLLPJEDtoAP4zxhPa3KsN9JYTt0CVa_Vvf9l_T2lEH4u2Bzwq-NW1gt2GfxqkDTTxtxx95qDRqBCPPQAD_3_2SOfFZcqqvXwU2mQyKTu31O-UoL6dx9YZpWSkhc1qaOwir3e4ZcU",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api.spotify.com/v1/shows/6y1PloEyNsCNJH9vHias4T/episodes?offset=1&limit=1",
+					"protocol": "https",
+					"host": [
+						"api",
+						"spotify",
+						"com"
+					],
+					"path": [
+						"v1",
+						"shows",
+						"6y1PloEyNsCNJH9vHias4T",
+						"episodes"
+					],
+					"query": [
+						{
+							"key": "offset",
+							"value": "1"
+						},
+						{
+							"key": "limit",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
